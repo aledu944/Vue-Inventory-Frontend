@@ -2,40 +2,9 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ref } from "vue";
-import { login } from "../actions/login";
+import { useLogin } from "../composables/use-login";
 
-
-// CREAR FORMULARIO DE INICIO DE SESION
-
-const form = ref({
-    email: '',
-    password: '',
-});
-
-const isLoading = ref(false);
-const isPasswordVisible = ref(false);
-
-const onSubmit = async () => {
-
-    isLoading.value = true;
-
-    if(  !form.value.email || !form.value.password ) {
-        alert('Por favor, completa todos los campos.');
-        return;
-    }
-
-    const response = await login(form.value);
-
-    isLoading.value = false;
-
-
-};
-
-const togglePasswordVisibility = () => {
-    isPasswordVisible.value = !isPasswordVisible.value;
-};
-
+const { form, isLoading, isPasswordVisible, onSubmit, togglePasswordVisibility } = useLogin();
 
 </script>
 
@@ -57,11 +26,12 @@ const togglePasswordVisibility = () => {
             </Label>
             <div class="flex">
                 <Input 
+                    v-model="form.password"
                     name="password" 
                     :type="isPasswordVisible ? 'text' : 'password'"
                     placeholder="Ingresa tu contraseña" 
                 />
-                <Button class="text-xs" variant="outline" @click="togglePasswordVisibility">
+                <Button type="button" class="text-xs" variant="outline" @click="togglePasswordVisibility">
                     {{ isPasswordVisible ? 'Ocultar' : 'Mostrar' }}
                 </Button>
             </div>
