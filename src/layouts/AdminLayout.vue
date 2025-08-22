@@ -1,7 +1,18 @@
+<script lang="ts" setup>
+import AppSidebar from "@/components/AppSidebar.vue";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
+
+</script>
 
 
 <template>
-    <h2>Admin Layout</h2>
-    <RouterView/>
+    <SidebarProvider>
+
+        <AppSidebar/>
+        <main class="w-full">
+            <RouterView/>
+        </main>
+
+    </SidebarProvider>
 </template>
