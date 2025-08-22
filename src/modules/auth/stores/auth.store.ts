@@ -6,6 +6,8 @@ import { login } from "../actions/login";
 
 import type { User } from "../interfaces/user.interface";
 import type { AuthStatus } from "../interfaces/auth-status.interface";
+import { validateToken } from "../actions/validate-token";
+import { logout } from "../actions/logout";
 
 
 
@@ -42,9 +44,51 @@ export const useAuthStore = defineStore('auth', () => {
         }
     }
 
+    const logoutUser = async () => {
+        
+        // TODO: LOGOUT USER FROM API
+        await logout();
+        
+        localStorage.removeItem('VUE_TOKEN');
+        localStorage.removeItem('VUE_USER');
+        
+        user.value = null;
+        token.value = null;
+        authStatus.value = 'unauthenticated';
+    
+        router.push({ name: 'login' });
+    }
+
+    const checkAuthStatus = async () => {
+        try {
+            
+            const response = await validateToken();
+
+            if( !response.data ){
+                logoutUser();
+                return false;
+            }
+
+            user.value = response.data.user;
+            token.value = response.data.token;
+            authStatus.value = 'authenticated';
+
+            return true;
+
+        } catch (error) {
+            logoutUser();
+            return false;
+        }
+    }
+
 
     return {
+        // GETTERS
+        authStatus,
+        
+        // METHODS
         loginUser,
+        checkAuthStatus,
     }
 
 })
