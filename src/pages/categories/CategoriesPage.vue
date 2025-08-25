@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import HeaderPage from '@/components/HeaderPage.vue';
+import CategoryList from '@/modules/categories/components/CategoryList.vue';
 
 </script>
 
@@ -14,4 +15,6 @@ import HeaderPage from '@/components/HeaderPage.vue';
             { title: 'Categorías', url: '/admin/categories' }
         ]" 
     />
+
+    <CategoryList/>
 </template>

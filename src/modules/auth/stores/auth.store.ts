@@ -45,6 +45,16 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     const logoutUser = async () => {
+
+        const localToken = localStorage.getItem('VUE_TOKEN');
+
+        if( !token ){
+            user.value = null;
+            token.value = null;
+            authStatus.value = 'unauthenticated';
+            router.push({ name: 'login' });
+            return;
+        }
         
         // TODO: LOGOUT USER FROM API
         await logout();
