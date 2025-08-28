@@ -1,28 +1,30 @@
 <script lang="ts" setup>
-import { useQuery } from '@tanstack/vue-query'
-import { getCategories } from '../actions/get-categories';
+import CategoryCard from './CategoryCard.vue';
+import LoaderView from '@/components/LoaderView.vue';
+import ErrorMessageView from '@/components/ErrorMessageView.vue';
 
-const { data, isLoading, error, isError } = useQuery({
-    queryKey: ['categories'],
-    queryFn: () => getCategories(),
-    staleTime: 1000 * 60 * 5, // 5 minutes
-})
+import { useCategories } from '../composables/use-categories';
+import PaginationButtons from '@/components/PaginationButtons.vue';
 
+
+const { categories, meta, error, isError, isPending } = useCategories();
 
 </script>
 
 
 <template>
-    <div v-if="isLoading">
-        <h2>Cargando...</h2>
-    </div>
+    <LoaderView v-if="isPending" />
+
+    <ErrorMessageView v-else-if="isError" :message="error?.message || 'Error'"/>
 
 
     <div v-else>
-        <ul>
-            <li v-for="category in data?.categories">
-                <h3>{{ category.name }}</h3>
+        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <li v-for="category in categories">
+                <CategoryCard :category="category" />
             </li>
         </ul>
+        
+        <PaginationButtons :meta="meta!"/>    
     </div>
 </template>
