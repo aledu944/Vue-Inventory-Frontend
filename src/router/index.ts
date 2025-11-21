@@ -20,8 +20,19 @@ const router = createRouter({
             },
             {
                 path: 'products',
-                name: 'products',
-                component: () => import('@/pages/products/ProductsPage.vue')
+                children: [
+                    {
+                        path: '',
+                        name: 'products',
+                        component: () => import('@/pages/products/ProductsPage.vue'),
+                    },
+                    {
+                        path: 'new',
+                        name: 'new-product',
+                        component: () => import('@/pages/products/NewProductPage.vue')
+                    }
+
+                ]
             }
         ]
     },

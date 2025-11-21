@@ -10,7 +10,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
     <SidebarProvider>
 
         <AppSidebar/>
-        <main class="w-full">
+        <main class="w-full pb-8">
             <RouterView/>
         </main>
 

@@ -7,7 +7,7 @@ import { getCategories } from "../actions/get-categories";
 
 
 
-export const useCategories = () => {
+export const useCategories = (limit: number = 5) => {
 
     const router = useRoute();
     const page = computed(() => {
@@ -15,8 +15,8 @@ export const useCategories = () => {
     });
 
     const { data, isPending, error, isError, refetch } = useQuery({
-        queryKey: ['categories', {page: page.value}],
-        queryFn: () => getCategories({ page: page.value, limit: 5 }),
+        queryKey: ['categories', page.value, limit],
+        queryFn: () => getCategories({ page: page.value, limit }),
         staleTime: 1000 * 60 * 5, // 5 minutes
     })
 
