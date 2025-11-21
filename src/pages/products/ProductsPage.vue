@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import HeaderPage from '@/components/HeaderPage.vue';
+import ProductList from '@/modules/products/components/ProductList.vue';
 
 </script>
 
@@ -14,4 +15,11 @@ import HeaderPage from '@/components/HeaderPage.vue';
             { title: 'Productos', url: '/admin/products' }
         ]" 
     />
+
+    <section class="pt-12">
+        <div class="container">
+            <ProductList/>
+        </div>
+    </section>
+
 </template>

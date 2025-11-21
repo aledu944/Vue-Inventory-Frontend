@@ -25,7 +25,7 @@ const handleClick = (value: number) => {
 
 
 <template>
-    <Pagination class="mt-4" v-slot="{ page }" :items-per-page="meta.per_page" :total="meta.total" :default-page="1">
+    <Pagination class="mt-4" v-slot="{ page }" :items-per-page="meta?.per_page" :total="meta?.total" :default-page="1">
         <PaginationContent v-slot="{ items }">
             <template v-for="(item, index) in items" :key="index">
                 <PaginationItem 
